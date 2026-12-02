@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+
 int main() {
     FILE *file = fopen("input.txt", "r");
     
@@ -44,9 +45,39 @@ int main() {
     }
     fclose(file);
 
-    fprintf(stdout, "total amount of uniq nums: %d\n", count+1);
+    fprintf(stdout, "Total unique nums: %d\n\n", count);
 
+
+    // finding the most frequently appeared  numbers
+    int max1=0, max2=0, max3=0;
+    int i1=0, i2=0, i3=0;
+    for (int i = 0; i < count; ++i){        // correct
+        if (count_dup[i] > max1){
+            max1 = count_dup[i];
+            i1 = i;
+        }
+    }
+
+    for (int i = 0; i < count; ++i){        
+        // if ((count_dup[i] > max2) && (max2 < max1)){        // if max2 is 6 and max1 is 7, the block will run and max2 will turn 7
+        if ((count_dup[i] > max2) && (i != i1)){
+            max2 = count_dup[i];
+            i2 = i;
+        }
+    }
     
+    for (int i = 0; i < count; ++i){
+        if ((count_dup[i] > max3) && (i != i1) && (i != i2)){
+            max3 = count_dup[i];
+            i3 = i;
+        }
+    }
+
+    fprintf(stdout, "index:%d, 1st number:%d\n", i1, uniq_nums[i1]);
+    fprintf(stdout, "index:%d, 2nd number:%d\n", i2, uniq_nums[i2]);
+    fprintf(stdout, "index:%d, 3rd number:%d\n\n", i3, uniq_nums[i3]);
+
+    fprintf(stdout, "Three numbers multiplied:%d\n", uniq_nums[i1]*uniq_nums[i2]*uniq_nums[i3]);
 }
 
 
@@ -74,7 +105,7 @@ int main() {
 // worst case scene is that 1983 lines are unique
 // tho for my current input.txt file, 501 numbers are unique
 // so using rewind technique, the cpu is reading the file:
-// 501 times, or the cpu is reading 501 x 1983 = 993,483 lines in total!
+// 501 times, or the cpu is reading 500 x 1983 = 991,500 lines in total!
 // TO MAKE IT FASTER, we can just cleverly add `count_dup[i]++` instead of
 // dedicated second loop that uses rewind() 
 // I GUESS i will comment it out later instead of deleting it
