@@ -42,10 +42,11 @@ int main() {
         }
         count_dup[i] = total_dup;
     }
-
     fclose(file);
 
     fprintf(stdout, "total amount of uniq nums: %d\n", count+1);
+
+    
 }
 
 
@@ -68,3 +69,12 @@ int main() {
 // weird thing about reading file
 // you need to use rewind() function to start reading from 
 // the very first of the file!
+// 
+// funny thing about previous commits code:
+// worst case scene is that 1983 lines are unique
+// tho for my current input.txt file, 501 numbers are unique
+// so using rewind technique, the cpu is reading the file:
+// 501 times, or the cpu is reading 501 x 1983 = 993,483 lines in total!
+// TO MAKE IT FASTER, we can just cleverly add `count_dup[i]++` instead of
+// dedicated second loop that uses rewind() 
+// I GUESS i will comment it out later instead of deleting it
